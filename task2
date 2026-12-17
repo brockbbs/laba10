@@ -1,0 +1,40 @@
+def longest_common_prefix(strings):
+    """Возвращает наибольший общий префикс строк. Вход не изменяется."""
+    if not strings:
+        return ""
+    prefix = strings[0]
+    for string in strings[1:]:
+        while not string.startswith(prefix):
+            prefix = prefix[:-1]
+    return prefix
+
+CASES = [
+    (["flower", "flow", "flight"], "fl"),
+    (["dog", "racecar"], ""),
+    ([], ""),
+    (["a"], "a"),
+]
+
+
+def test_longest_common_prefix_returns_expected():
+    for strings, expected in CASES:
+        result = longest_common_prefix(strings)
+        assert result == expected, f"{strings}: получено {result}, ожидалось {expected}"
+
+
+def test_longest_common_prefix_does_not_mutate_input():
+    strings = ["flower", "flow", "flight"]
+    original = strings.copy()
+
+    longest_common_prefix(strings)
+
+    assert strings == original
+
+
+if __name__ == "__main__":
+    for strings, expected in CASES:
+        print(f"longest_common_prefix({strings}) -> {longest_common_prefix(strings)!r}")
+
+    test_longest_common_prefix_returns_expected()
+    test_longest_common_prefix_does_not_mutate_input()
+    print("Код прошёл все тесты")
